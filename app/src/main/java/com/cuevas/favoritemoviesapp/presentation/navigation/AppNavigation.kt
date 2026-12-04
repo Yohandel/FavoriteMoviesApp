@@ -1,4 +1,4 @@
-package com.cuevas.favoritemoviesapp.ui.navigation
+package com.cuevas.favoritemoviesapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
@@ -6,10 +6,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.cuevas.favoritemoviesapp.ui.screens.DetalleScreen
-import com.cuevas.favoritemoviesapp.ui.screens.FormularioScreen
-import com.cuevas.favoritemoviesapp.ui.screens.InicioScreen
-import com.cuevas.favoritemoviesapp.ui.screens.ListaScreen
+import com.cuevas.favoritemoviesapp.presentation.screens.detalle.DetalleScreen
+import com.cuevas.favoritemoviesapp.presentation.screens.formulario.FormularioScreen
+import com.cuevas.favoritemoviesapp.presentation.screens.inicio.InicioScreen
+import com.cuevas.favoritemoviesapp.presentation.screens.lista.ListaScreen
 
 sealed class Pantalla(val ruta: String) {
     object Inicio : Pantalla("inicio")

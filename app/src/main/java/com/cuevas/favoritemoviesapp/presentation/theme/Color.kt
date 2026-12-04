@@ -1,4 +1,4 @@
-package com.cuevas.favoritemoviesapp.ui.theme
+package com.cuevas.favoritemoviesapp.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 

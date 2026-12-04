@@ -1,4 +1,4 @@
-package com.cuevas.favoritemoviesapp.ui.components
+package com.cuevas.favoritemoviesapp.presentation.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,17 +14,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.cuevas.favoritemoviesapp.data.Pelicula
+import com.cuevas.favoritemoviesapp.domain.model.Pelicula
 
 @Composable
 fun PeliculaCard(
     pelicula: Pelicula,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    estadoTexto: String? = null
 ) {
     Card(
         onClick = onClick,
@@ -55,10 +57,18 @@ fun PeliculaCard(
                 Text(
                     text = pelicula.descripcion,
                     style = MaterialTheme.typography.bodySmall,
-                    maxLines = 3,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 4.dp)
                 )
+                if (estadoTexto != null) {
+                    Text(
+                        text = estadoTexto,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color(0xFF2E7D32),
+                        modifier = Modifier.padding(top = 6.dp)
+                    )
+                }
             }
         }
     }
