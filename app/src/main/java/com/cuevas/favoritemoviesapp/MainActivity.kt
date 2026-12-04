@@ -7,8 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.cuevas.favoritemoviesapp.ui.navigation.AppNavigation
-import com.cuevas.favoritemoviesapp.ui.theme.FavoriteMoviesAppTheme
+import com.cuevas.favoritemoviesapp.presentation.navigation.AppNavigation
+import com.cuevas.favoritemoviesapp.presentation.theme.FavoriteMoviesAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

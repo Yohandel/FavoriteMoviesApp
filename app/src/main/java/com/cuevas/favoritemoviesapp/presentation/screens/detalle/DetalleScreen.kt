@@ -1,4 +1,4 @@
-package com.cuevas.favoritemoviesapp.ui.screens
+package com.cuevas.favoritemoviesapp.presentation.screens.detalle
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,12 +20,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.cuevas.favoritemoviesapp.data.PeliculasRepo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,9 +36,16 @@ fun DetalleScreen(
     peliculaId: Int,
     onAtrasClick: () -> Unit,
     onEditarClick: () -> Unit,
-    onEliminarClick: () -> Unit
+    onEliminarClick: () -> Unit,
+    viewModel: DetalleViewModel = viewModel()
 ) {
-    val pelicula = PeliculasRepo.obtenerPorId(peliculaId)
+    val uiState by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(peliculaId) {
+        viewModel.cargarPelicula(peliculaId)
+    }
+
+    val pelicula = uiState.pelicula
 
     Scaffold(
         topBar = {
@@ -94,8 +104,7 @@ fun DetalleScreen(
                 }
                 Button(
                     onClick = {
-                        PeliculasRepo.eliminar(pelicula.id)
-                        onEliminarClick()
+                        viewModel.eliminarPelicula(pelicula.id, onEliminarClick)
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB3261E), contentColor = Color.White),
                     modifier = Modifier.weight(1f)
